@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semih'i Ne Kadar Tanıyorsun? ❤️</title>
+    <style>
+        body {
+            background: #fff5f5 url('https://www.transparenttextures.com/patterns/puffy-diamonds.png'); /* Kalp deseni efekti */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            background-color: #ffebee;
+        }
+        /* Arka plana gül ve kalp emojileri serpiştirmek için */
+        .background-decor {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            font-size: 2rem;
+        }
+
+        #game-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid #ff4d6d;
+        }
+
+        h1 { color: #ff4d6d; font-size: 24px; }
+        input[type="password"] {
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ffb3c1;
+            width: 80%;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover { background: #c9184a; }
+        
+        .option-btn {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            background: #fff;
+            color: #ff4d6d;
+            border: 2px solid #ff4d6d;
+        }
+        .option-btn:hover { background: #fff0f3; color: #ff4d6d; }
+
+        #question-area, #result-area { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="background-decor">🌹 ❤️ 🌹 ❤️ 🌹 ❤️ 🌹 ❤️</div>
+
+<div id="game-container">
+    <div id="login-area">
+        <h1>Giriş Yap ❤️</h1>
+        <p>Aşkım, devam etmek için şifreyi gir:</p>
+        <input type="password" id="password" placeholder="Şifre 4 haneli...">
+        <br>
+        <button onclick="checkPassword()">Giriş Yap</button>
+    </div>
+
+    <div id="question-area">
+        <h2 id="q-text">Soru buraya gelecek</h2>
+        <div id="options">
+            <button class="option-btn" id="opt1" onclick="submitAnswer(0)"></button>
+            <button class="option-btn" id="opt2" onclick="submitAnswer(1)"></button>
+        </div>
+        <p id="progress" style="font-size: 12px; color: #888;"></p>
+    </div>
+
+    <div id="result-area">
+        <h1 id="result-percent">%100</h1>
+        <p id="result-msg"></p>
+        <p style="color: #ff4d6d; font-weight: bold;">SS alıp kocana sonucu at, seni bekliyor ve sana çok aşık! ❤️</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "Privimde kaç post var? (Çıkıp bakabilirsin)", a: "52", o: ["48", "52"] },
+        { q: "En sevdiğim renk nedir?", a: "Yeşil", o: ["Mavi", "Yeşil"] },
+        { q: "Semih'in giymeyi en sevdiği renk?", a: "Siyah-Lacivert", o: ["Siyah-Lacivert", "Beyaz-Gri"] },
+        { q: "Semih'in en huzurlu olduğu zaman?", a: "Yanyana uyumak uyanmak", o: ["Dışarıda gezmek", "Yanyana uyumak uyanmak"] },
+        { q: "Semih'in ayak numarası?", a: "41", o: ["41", "43"] },
+        { q: "Semih'in boyu?", a: "184cm", o: ["180cm", "184cm"] },
+        { q: "Semih'in kilosu?", a: "83", o: ["83", "78"] },
+        { q: "Semih'in en sevdiği şarkı?", a: "Müslüm Gürses - Senden Vazgeçmem", o: ["Müslüm Gürses - Senden Vazgeçmem", "Azer Bülbül - Çoğu Gitti Azı Kaldı"] },
+        { q: "Semih'in doğum günü hangi gün?", a: "Cuma", o: ["Cumartesi", "Cuma"] },
+        { q: "Semih'in göz rengi?", a: "Ela", o: ["Kahverengi", "Ela"] }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    function checkPassword() {
+        const pass = document.getElementById('password').value;
+        if(pass === "6137") {
+            document.getElementById('login-area').style.display = 'none';
+            document.getElementById('question-area').style.display = 'block';
+            loadQuestion();
+        } else {
+            alert("Yanlış şifre aşkım!");
+        }
+    }
+
+    function loadQuestion() {
+        if(currentQ < questions.length) {
+            document.getElementById('q-text').innerText = questions[currentQ].q;
+            document.getElementById('opt1').innerText = questions[currentQ].o[0];
+            document.getElementById('opt2').innerText = questions[currentQ].o[1];
+            document.getElementById('progress').innerText = (currentQ + 1) + "/" + questions.length;
+        } else {
+            showResult();
+        }
+    }
+
+    function submitAnswer(idx) {
+        if(questions[currentQ].o[idx] === questions[currentQ].a) {
+            score++;
+        }
+        currentQ++;
+        loadQuestion();
+    }
+
+    function showResult() {
+        document.getElementById('question-area').style.display = 'none';
+        document.getElementById('result-area').style.display = 'block';
+        let percent = (score / questions.length) * 100;
+        document.getElementById('result-percent').innerText = "%" + percent;
+        document.getElementById('result-msg').innerText = "Beni %" + percent + " kadar seviyorsun/tanıyorsun!";
+    }
+</script>
+
+</body>
+</html>
